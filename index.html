@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Story Teller - Magic Audiobooks</title>
+    <!-- Google Fonts: Fredoka for playful headers, Quicksand for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean, modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Decorative Animated Background Elements -->
+    <div class="cloud cloud-1"><i class="fa-solid fa-cloud"></i></div>
+    <div class="cloud cloud-2"><i class="fa-solid fa-cloud"></i></div>
+    <div class="cloud cloud-3"><i class="fa-solid fa-cloud"></i></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <div>
+                    <h1>Kids Story Teller</h1>
+                    <p class="subtitle">Transforming Written Tales into Magical Audio Adventures</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+
+        <!-- Teacher Portal: Upload Section -->
+        <section class="panel-section teacher-section">
+            <div class="section-title-group">
+                <div class="section-icon teacher-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h2>Teacher's Creation Corner</h2>
+            </div>
+            <p class="section-desc">Write or paste a wonderful story below. Amazon Polly will automatically convert it into an enchanted voice track!</p>
+
+            <form id="story-form" class="story-form">
+                <fieldset id="form-fieldset" style="border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px;">
+                    <div class="input-group">
+                        <label for="story-title">Story Title</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-heading input-icon"></i>
+                            <input type="text" id="story-title" placeholder="e.g., The Brave Little Firefly" required maxlength="100">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="story-content">Story Content</label>
+                        <div class="textarea-wrapper">
+                            <textarea id="story-content" placeholder="Once upon a time, deep inside an enchanted forest..." required maxlength="2000"></textarea>
+                            <div class="char-counter">
+                                <span id="current-char">0</span> / 2000 characters
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span class="btn-text" id="submit-btn-text"><i class="fa-solid fa-cloud-arrow-up"></i> Cast Magic (Upload Story)</span>
+                        <span class="spinner hidden" id="submit-btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> <span id="spinner-text">Processing...</span></span>
+                    </button>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Student Portal: Library Section -->
+        <section class="panel-section student-section" id="library-section">
+            <div class="library-header">
+                <div class="section-title-group">
+                    <div class="section-icon student-icon"><i class="fa-solid fa-music"></i></div>
+                    <h2>The Magic Story Bookshelf</h2>
+                </div>
+
+                <!-- Search, Filter, and Action Bar -->
+                <div class="library-controls">
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-bar" placeholder="Search title, voice, or status...">
+                    </div>
+                    <button id="refresh-btn" class="btn btn-refresh" title="Refresh Bookshelf">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Core Content States -->
+            <div id="loading-state" class="loading-state hidden">
+                <i class="fa-solid fa-compact-disc fa-spin spinner-large"></i>
+                <p>Opening the magical bookshelf archives...</p>
+            </div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon"><i class="fa-solid fa-book-open"></i></div>
+                <h3>📖 No magical stories yet!</h3>
+                <p>Teachers can upload the first adventure.</p>
+            </div>
+
+            <!-- Target dynamic injection grid -->
+            <div id="stories-grid" class="stories-grid"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Kids Story Teller Engine. Powered by AWS Serverless Architecture.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
